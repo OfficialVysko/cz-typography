@@ -18,7 +18,18 @@ describe('ordinals', () => {
         expect(applyOrdinals('1. Příběh')).toBe('1. Příběh');
     });
 
+    it('does not glue the month of a numeric date to the next word', () => {
+        expect(applyOrdinals('21. 12. balíčky')).toBe('21. 12. balíčky');
+        expect(applyOrdinals(`21.${NBSP}12. balíčky`)).toBe(`21.${NBSP}12. balíčky`);
+        expect(applyOrdinals('Přijel 5. 3. ráno.')).toBe('Přijel 5. 3. ráno.');
+        // An ordinal that isn't a date's month still glues, however many digits it has
+        expect(applyOrdinals('Slavíme 100. výročí.')).toBe(`Slavíme 100.${NBSP}výročí.`);
+    });
+
     it('integrates through fixCzech', () => {
         expect(fixCzech('Pojede tam 1. ledna 2025.')).toBe(`Pojede tam 1.${NBSP}ledna 2025.`);
+        expect(fixCzech('Odešleme je 21. 12. a dorazí do Vánoc.')).toBe(
+            `Odešleme je 21.${NBSP}12. a${NBSP}dorazí do Vánoc.`,
+        );
     });
 });
