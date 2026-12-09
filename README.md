@@ -13,6 +13,7 @@ Maintained by [Jan Vyskočil](https://github.com/OfficialVysko) (a.k.a. Vysko).
 - Dates: `5. 12. 2024`, `5. 12.`.
 - Ordinal numbers before lowercase words: `1. ledna`, `25. listopadu`.
 - Initials: `J. Novák`, `J. R. R. Tolkien`.
+- Titles and abbreviations: `Ing. Novák`, `p. Čečetková`, `č. 9`, `s. 53`, `obr. 1`, `§ 23`, `tzv. klikání`.
 - Roman numerals after names: `Karel IV.`, `Jindřich VIII.`.
 - Thousands separators: `10 000` → `10\u00A0000`, `1 000 000`.
 
@@ -170,7 +171,7 @@ Props (all optional):
 - `mode` – `'jsx' \| 'dom'`.
 - `as` – element used in DOM mode (default `'span'` with `display: contents`).
 - `options` – complete options object.
-- Shortcut props: `prepositions`, `units`, `initials`, `dates`, `ordinals`, `roman`, `thousands`.
+- Shortcut props: `prepositions`, `units`, `initials`, `abbreviations`, `dates`, `ordinals`, `roman`, `thousands`.
 
 ### `<Typo>` (`cz-typography/react`)
 
@@ -199,6 +200,7 @@ fixCzech(text, {
     prepositions: true,
     units: true,
     initials: true,
+    abbreviations: true,
     dates: true,
     ordinals: true,
     roman: true,

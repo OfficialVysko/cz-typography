@@ -1,3 +1,4 @@
+import { applyAbbreviations } from './rules/abbreviations.js';
 import { applyDates } from './rules/dates.js';
 import { applyInitials } from './rules/initials.js';
 import { applyOrdinals } from './rules/ordinals.js';
@@ -11,6 +12,7 @@ import { applyUnits } from './rules/units.js';
  * @property {boolean} [prepositions=true] Glue one-letter prepositions/conjunctions to the next word.
  * @property {boolean} [units=true]        Glue numbers to units of measurement.
  * @property {boolean} [initials=true]     Glue initials (J., A.) to surnames.
+ * @property {boolean} [abbreviations=true] Glue titles to names (Ing. Novák), abbreviations and § to numbers (č. 9, § 23), tj./tzv./tzn. to the next word.
  * @property {boolean} [dates=true]        Glue dates (5. 12. 2024) together.
  * @property {boolean} [ordinals=true]     Glue ordinal numbers (1. ledna) to the next word.
  * @property {boolean} [roman=true]        Glue names to Roman numerals (Karel IV.).
@@ -21,6 +23,7 @@ const DEFAULT_OPTIONS = Object.freeze({
     prepositions: true,
     units: true,
     initials: true,
+    abbreviations: true,
     dates: true,
     ordinals: true,
     roman: true,
@@ -54,6 +57,7 @@ export function fixCzech(text, options) {
     if (opts.ordinals) result = applyOrdinals(result);
     if (opts.units) result = applyUnits(result);
     if (opts.initials) result = applyInitials(result);
+    if (opts.abbreviations) result = applyAbbreviations(result);
     if (opts.roman) result = applyRoman(result);
     if (opts.prepositions) result = applyPrepositions(result);
     return result;

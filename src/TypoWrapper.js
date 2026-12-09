@@ -41,6 +41,7 @@ function normaliseOptions(props) {
         prepositions,
         units,
         initials,
+        abbreviations,
         dates,
         ordinals,
         roman,
@@ -50,6 +51,7 @@ function normaliseOptions(props) {
     if (prepositions !== undefined) result.prepositions = prepositions;
     if (units !== undefined) result.units = units;
     if (initials !== undefined) result.initials = initials;
+    if (abbreviations !== undefined) result.abbreviations = abbreviations;
     if (dates !== undefined) result.dates = dates;
     if (ordinals !== undefined) result.ordinals = ordinals;
     if (roman !== undefined) result.roman = roman;
@@ -65,6 +67,7 @@ function normaliseOptions(props) {
  * @property {boolean} [prepositions]                    Shortcut for `options.prepositions`.
  * @property {boolean} [units]                           Shortcut for `options.units`.
  * @property {boolean} [initials]                        Shortcut for `options.initials`.
+ * @property {boolean} [abbreviations]                   Shortcut for `options.abbreviations`.
  * @property {boolean} [dates]                           Shortcut for `options.dates`.
  * @property {boolean} [ordinals]                        Shortcut for `options.ordinals`.
  * @property {boolean} [roman]                           Shortcut for `options.roman`.
@@ -102,6 +105,7 @@ export function TypoWrapper(props) {
             props.prepositions,
             props.units,
             props.initials,
+            props.abbreviations,
             props.dates,
             props.ordinals,
             props.roman,
