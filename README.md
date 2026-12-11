@@ -9,11 +9,11 @@ Maintained by [Jan Vyskočil](https://github.com/OfficialVysko) (a.k.a. Vysko).
 ## Features
 
 - One-letter prepositions and conjunctions: `k`, `s`, `v`, `z`, `o`, `u`, `a`, `i` – glued to the next word, **case-insensitive**.
-- Numbers + units: `5 km`, `30 °C`, `100 Kč`, `5 €`, `100 Ω`, `1.5 kWh`, `120 km/h`, `25 %`.
-- Dates: `5. 12. 2024`, `5. 12.`.
+- Numbers + units: `5 km`, `30 °C`, `100 Kč`, `5 €`, `100 Ω`, `1.5 kWh`, `120 km/h`, `25 %`, `100 m²`, `3 ha`, `200 kcal`, `7 l/100 km`.
+- Dates: `5. 12. 2024`, `5. 12.`, month and year (`ledna 2025`).
 - Ordinal numbers before lowercase words: `1. ledna`, `25. listopadu`.
 - Initials: `J. Novák`, `J. R. R. Tolkien`.
-- Titles and abbreviations: `Ing. Novák`, `p. Čečetková`, `č. 9`, `s. 53`, `obr. 1`, `§ 23`, `tzv. klikání`.
+- Titles and abbreviations: `Ing. Novák`, `p. Čečetková`, `č. 9`, `s. 53`, `obr. 1`, `§ 23`, `tzv. klikání`, `s. r. o.`, `a. s.`, `př. n. l.`.
 - Roman numerals after names: `Karel IV.`, `Jindřich VIII.`.
 - Thousands separators: `10 000` → `10\u00A0000`, `1 000 000`.
 
@@ -93,9 +93,30 @@ return new Response(stream.pipeThrough(createFixCzechStream()), {
 });
 ```
 
-### Next.js App Router (whole-website coverage)
+### Next.js App Router
 
-Drop a single `middleware.ts` in your Next.js root and every HTML response will be fixed on the fly. Streaming, RSC payload and Suspense are preserved.
+Import from the entry that matches where the code runs. `cz-typography/client` carries the `'use client'` directive, so `<TypoWrapper>` can be imported straight from a Server Component. `cz-typography/server` holds `<Typo>`.
+
+```jsx
+// app/layout.jsx (a Server Component)
+import { TypoWrapper } from 'cz-typography/client';
+
+export default function RootLayout({ children }) {
+    return (
+        <html lang="cs">
+            <body>
+                <TypoWrapper mode="dom">{children}</TypoWrapper>
+            </body>
+        </html>
+    );
+}
+```
+
+`mode="dom"` fixes the whole rendered page, including text inside nested client and server components.
+
+#### Middleware (limited)
+
+`cz-typography/next/middleware` pipes an HTML response body through the stream processor. A Next.js middleware calling `NextResponse.next()` does not receive the body of the page being rendered, so with the stock `withCzTypography()` there is usually nothing to transform. It works for responses your middleware builds itself (a rewrite to a proxied origin, a `fetch` result you return). For whole-page coverage in the App Router prefer `<TypoWrapper mode="dom">` above, `fixCzechHtml` in your own SSR, or the build-time loader.
 
 ```ts
 import { withCzTypography } from 'cz-typography/next/middleware';
@@ -110,7 +131,7 @@ export const config = {
 Need fine-grained control inside server components?
 
 ```jsx
-import { Typo } from 'cz-typography/react';
+import { Typo } from 'cz-typography/server';
 
 export default async function Page() {
     const post = await getPost();
@@ -136,7 +157,7 @@ return <h1>{fixCzech(post.title)}</h1>;
 
 #### Optional build-time loader
 
-For sites with a lot of static JSX text you can opt into compile-time rewriting via a webpack loader, then runtime middleware can be skipped (or reduced). Both can be combined safely.
+For sites with a lot of static JSX text you can opt into compile-time rewriting via a webpack loader, it covers static text only; combine it with `<TypoWrapper mode="dom">` for dynamic content.
 
 ```js
 const { withCzTypography } = require('cz-typography/next');
@@ -159,7 +180,7 @@ Tokenises HTML and applies the rules only to text nodes. Tags, attributes, comme
 
 Returns a Web-Streams `TransformStream` that processes HTML on the fly. Works on Vercel Edge, Cloudflare Workers, Node.js 18+, Deno and Bun.
 
-### `<TypoWrapper>` (`cz-typography/react`)
+### `<TypoWrapper>` (`cz-typography/client`, also `cz-typography/react`)
 
 Client component with two modes:
 
@@ -173,21 +194,21 @@ Props (all optional):
 - `options` – complete options object.
 - Shortcut props: `prepositions`, `units`, `initials`, `abbreviations`, `dates`, `ordinals`, `roman`, `thousands`.
 
-### `<Typo>` (`cz-typography/react`)
+### `<Typo>` (`cz-typography/server`, also `cz-typography/react`)
 
 Async server component. Renders children to static markup, applies `fixCzechHtml`, re-injects via `dangerouslySetInnerHTML`. **Loses client interactivity inside the wrapped subtree** – use it only on self-contained static fragments.
 
-### `useFixCzech(text, options?)` (`cz-typography/react`)
+### `useFixCzech(text, options?)` (`cz-typography/client`, also `cz-typography/react`)
 
 Memoised React hook returning the fixed string.
 
-### `fixCzechDom(node, options?)` / `observeCzechDom(node, options?)` (`cz-typography/react`)
+### `fixCzechDom(node, options?)` / `observeCzechDom(node, options?)` (`cz-typography/client`, also `cz-typography/react`)
 
 Lower-level utilities that the DOM mode of `<TypoWrapper>` is built on. Handy if you want to apply the rules to a specific subtree manually.
 
 ### `withCzTypography(config?)` (`cz-typography/next/middleware`)
 
-Build a Next.js middleware that pipes HTML responses through the stream. Accepts:
+Build a Next.js middleware that pipes HTML responses through the stream (see the limits [above](#middleware-limited)). Accepts:
 
 - `options` – rule toggles.
 - `shouldProcess(request)` – custom predicate.
@@ -210,13 +231,15 @@ fixCzech(text, {
 
 All defaults are `true`. Set any to `false` to skip that rule.
 
+Known false positive: the `thousands` rule glues any `digit(s) space 3 digits`, so `1 100 lidí` (one hundred, written as "1" and "100 people") becomes `1\u00A0100 lidí`. Turn `thousands` off if your text has such sequences.
+
 ## When to use what
 
 - **Pure React SPA (Vite/CRA)** → `<TypoWrapper mode="dom">` around `<App />`.
 - **Pure React SSR** → `fixCzechHtml(renderToString(...))`.
 - **Streaming SSR** → `stream.pipeThrough(createFixCzechStream())`.
-- **Next.js App Router – whole site** → `cz-typography/next/middleware`.
-- **Next.js App Router – local fragment** → `<Typo>`.
+- **Next.js App Router – whole site** → `<TypoWrapper mode="dom">` from `cz-typography/client` in the root layout.
+- **Next.js App Router – local fragment** → `<Typo>` from `cz-typography/server`.
 - **Client React fragment anywhere** → `<TypoWrapper>` (jsx mode).
 - **Dynamic server text from DB** → `fixCzech(post.title)`.
 - **Hook usage** → `useFixCzech(text)`.

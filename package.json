@@ -1,6 +1,6 @@
 {
     "name": "cz-typography",
-    "version": "2.0.0",
+    "version": "2.1.0",
     "description": "Universal Czech typography fixer for JavaScript, React, Next.js, and any SSR framework. Non-breaking spaces after one-letter prepositions, units, dates, ordinals and more.",
     "type": "module",
     "main": "./dist/index.cjs",
@@ -16,6 +16,16 @@
             "types": "./dist/react.d.ts",
             "import": "./dist/react.mjs",
             "require": "./dist/react.cjs"
+        },
+        "./client": {
+            "types": "./dist/client.d.ts",
+            "import": "./dist/client.mjs",
+            "require": "./dist/client.cjs"
+        },
+        "./server": {
+            "types": "./dist/server.d.ts",
+            "import": "./dist/server.mjs",
+            "require": "./dist/server.cjs"
         },
         "./next": {
             "types": "./dist/next/index.d.ts",
@@ -52,7 +62,8 @@
         "lint:fix": "eslint src tests --fix",
         "format": "prettier --write \"src/**/*.{js,jsx,cjs,mjs}\" \"tests/**/*.{js,jsx}\" \"*.{md,json}\"",
         "format:check": "prettier --check \"src/**/*.{js,jsx,cjs,mjs}\" \"tests/**/*.{js,jsx}\" \"*.{md,json}\"",
-        "prepublishOnly": "npm run lint && npm test && npm run build"
+        "prepublishOnly": "npm run lint && npm test && npm run build && npm run check:dist",
+        "check:dist": "node scripts/check-dist.mjs"
     },
     "peerDependencies": {
         "next": ">=13.0.0",

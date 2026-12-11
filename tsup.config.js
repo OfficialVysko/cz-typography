@@ -38,6 +38,51 @@ export default defineConfig([
         },
     },
     {
+        entry: { client: 'src/client.js' },
+        format: ['esm', 'cjs'],
+        outDir: 'dist',
+        outExtension({ format }) {
+            return { js: format === 'cjs' ? '.cjs' : '.mjs' };
+        },
+        target: 'es2020',
+        platform: 'neutral',
+        sourcemap: true,
+        clean: false,
+        dts: true,
+        // Rollup's tree-shaking would strip the `'use client'` directive
+        treeshake: false,
+        splitting: false,
+        cjsInterop: true,
+        // Importable from a Server Component: Next.js treats the file as a client boundary.
+        banner: { js: "'use client';" },
+        external: ['react', 'react-dom'],
+        loader: { '.js': 'jsx' },
+        esbuildOptions(opts) {
+            opts.jsx = 'automatic';
+        },
+    },
+    {
+        entry: { server: 'src/server.js' },
+        format: ['esm', 'cjs'],
+        outDir: 'dist',
+        outExtension({ format }) {
+            return { js: format === 'cjs' ? '.cjs' : '.mjs' };
+        },
+        target: 'es2020',
+        platform: 'neutral',
+        sourcemap: true,
+        clean: false,
+        dts: true,
+        treeshake: true,
+        splitting: false,
+        cjsInterop: true,
+        external: ['react', 'react-dom', 'react-dom/server'],
+        loader: { '.js': 'jsx' },
+        esbuildOptions(opts) {
+            opts.jsx = 'automatic';
+        },
+    },
+    {
         entry: {
             'next/index': 'src/next/index.js',
             'next/middleware': 'src/next/middleware.js',

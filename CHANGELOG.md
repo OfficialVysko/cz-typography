@@ -5,6 +5,31 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [2.1.0] – 2026-12-11
+
+### Added
+
+- `abbreviations` rule (on by default, `abbreviations` prop of `<TypoWrapper>`): titles before names (`Ing. Novák`), `č.`, `s.`, `obr.`… before numbers, `§ 23`, `tj.`/`tzv.`/`tzn.`, and multi-word abbreviations (`s. r. o.`, `a. s.`, `v. o. s.`, `př. n. l.`, `n. l.`).
+- Units `m²`, `m³`, `cm²`, `km²`, `mm²`, `dm²`, `cm³`, `dm³`, `km³`, `ha`, `h`, `kcal`, `l/100 km`.
+- `dates` glues a month name to its year (`ledna 2025`).
+- Entries `cz-typography/client` (with `'use client'`, for `TypoWrapper`, `useFixCzech`, DOM utilities) and `cz-typography/server` (`Typo`). `cz-typography/react` stays as it was.
+- Exported `COMPOUND_ABBREVIATIONS`, `TITLES`, `NUMBER_ABBREVIATIONS`, `LEADING_ABBREVIATIONS`.
+- Invariant tests: rules only change spaces and are idempotent.
+- `npm run check:dist`, `CONTRIBUTING.md`, Dependabot config, pull request template.
+
+### Changed
+
+- **Behaviour change:** units `g`, `m`, `l`, `t` moved from `STRICT_UNITS` to `SAFE_UNITS` (`5 g cukru` now glues anywhere; `5 mužů` is unchanged). The exported lists change accordingly.
+- **Behaviour change:** `1. ledna 2025` now also glues month and year.
+- The README states the limit of the Next.js middleware (`NextResponse.next()` has no page body) and recommends `<TypoWrapper mode="dom">`.
+
+### Fixed
+
+- `ordinals` no longer glues the month of a numeric date to the next word (`21. 12. a dorazí`).
+- `fixCzechHtml` handled `>` inside a quoted attribute wrongly (text after the tag stayed unfixed) and dropped a stray `<` from the output.
+- Duplicate `mol` in `SAFE_UNITS`.
+- CI ran only on `main`; it now runs on `master` too.
+
 ## [2.0.0] – 2026-04-29
 
 Universal rewrite – every layer is new.

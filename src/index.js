@@ -11,6 +11,11 @@ export { applyRoman } from './rules/roman.js';
 export { applyThousands } from './rules/thousands.js';
 export { applyUnits } from './rules/units.js';
 
-export { LEADING_ABBREVIATIONS, NUMBER_ABBREVIATIONS, TITLES } from './data/abbreviations.js';
+export {
+    COMPOUND_ABBREVIATIONS,
+    LEADING_ABBREVIATIONS,
+    NUMBER_ABBREVIATIONS,
+    TITLES,
+} from './data/abbreviations.js';
 export { PREPOSITIONS } from './data/prepositions.js';
 export { SAFE_UNITS, STRICT_UNITS } from './data/units.js';

@@ -16,6 +16,11 @@ const DEFAULT_CONTENT_TYPES = ['text/html'];
  * is not buffered, which keeps Suspense and RSC payload behaviour
  * intact.
  *
+ * **Limit:** `NextResponse.next()` carries no body of the page Next.js is
+ * about to render, so the stock middleware has nothing to transform. It only
+ * works for responses the middleware builds itself. For whole-page coverage
+ * use `<TypoWrapper mode="dom">` or `fixCzechHtml` in your SSR.
+ *
  * Usage in `middleware.ts`:
  *
  * ```ts

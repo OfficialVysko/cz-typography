@@ -1,5 +1,6 @@
 import { fixCzech } from 'cz-typography';
-import { Typo, TypoWrapper } from 'cz-typography/react';
+import { TypoWrapper } from 'cz-typography/client';
+import { Typo } from 'cz-typography/server';
 
 async function getPost() {
     return {
