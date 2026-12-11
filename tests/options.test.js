@@ -28,6 +28,11 @@ describe('fixCzech options', () => {
         expect(out).toBe('J. Novák');
     });
 
+    it('disables abbreviations', () => {
+        const out = fixCzech('Ing. Novák, č. 9', { abbreviations: false });
+        expect(out).toBe('Ing. Novák, č. 9');
+    });
+
     it('disables dates', () => {
         const out = fixCzech('5. 12. 2024', { dates: false, ordinals: false });
         expect(out).toBe('5. 12. 2024');
