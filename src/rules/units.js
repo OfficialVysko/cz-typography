@@ -7,10 +7,7 @@ function escapeRegex(value) {
 const SAFE_PATTERN = SAFE_UNITS.map(escapeRegex).join('|');
 const STRICT_PATTERN = STRICT_UNITS.map(escapeRegex).join('|');
 
-const SAFE_UNIT_REGEX = new RegExp(
-    `(\\d)[ \\t]+(?=(?:${SAFE_PATTERN})(?![\\p{L}\\p{N}]))`,
-    'gu',
-);
+const SAFE_UNIT_REGEX = new RegExp(`(\\d)[ \\t]+(?=(?:${SAFE_PATTERN})(?![\\p{L}\\p{N}]))`, 'gu');
 
 const STRICT_UNIT_REGEX = new RegExp(
     `(\\d)[ \\t]+(?=(?:${STRICT_PATTERN})(?:[.,;:!?)\\]/\\u00A0]|$))`,
@@ -34,7 +31,5 @@ const STRICT_UNIT_REGEX = new RegExp(
  * @returns {string}
  */
 export function applyUnits(text) {
-    return text
-        .replace(SAFE_UNIT_REGEX, '$1\u00A0')
-        .replace(STRICT_UNIT_REGEX, '$1\u00A0');
+    return text.replace(SAFE_UNIT_REGEX, '$1\u00A0').replace(STRICT_UNIT_REGEX, '$1\u00A0');
 }

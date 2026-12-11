@@ -10,15 +10,12 @@ describe('fixCzechDom (direct)', () => {
         document.body.appendChild(root);
 
         fixCzechDom(root);
-        expect(root.querySelector('p').textContent).toBe(
-            `v${NBSP}domě a${NBSP}v${NBSP}práci`,
-        );
+        expect(root.querySelector('p').textContent).toBe(`v${NBSP}domě a${NBSP}v${NBSP}práci`);
     });
 
     it('skips code/pre/script/style/textarea', () => {
         const root = document.createElement('div');
-        root.innerHTML =
-            '<p id="t">v domě</p><code id="c">v domě</code><pre id="p">v domě</pre>';
+        root.innerHTML = '<p id="t">v domě</p><code id="c">v domě</code><pre id="p">v domě</pre>';
         document.body.appendChild(root);
 
         fixCzechDom(root);

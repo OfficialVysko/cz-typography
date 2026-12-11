@@ -37,16 +37,8 @@ function processChildren(node, options) {
 
 function normaliseOptions(props) {
     if (props.options) return props.options;
-    const {
-        prepositions,
-        units,
-        initials,
-        abbreviations,
-        dates,
-        ordinals,
-        roman,
-        thousands,
-    } = props;
+    const { prepositions, units, initials, abbreviations, dates, ordinals, roman, thousands } =
+        props;
     const result = {};
     if (prepositions !== undefined) result.prepositions = prepositions;
     if (units !== undefined) result.units = units;

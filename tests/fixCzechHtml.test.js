@@ -67,3 +67,28 @@ describe('fixCzechHtml', () => {
         expect(fixCzechHtml(input)).toBe(`<p>v${NBSP}domě<br/>a${NBSP}v${NBSP}práci</p>`);
     });
 });
+
+describe('fixCzechHtml tag tokenizer', () => {
+    it('handles `>` inside a quoted attribute', () => {
+        expect(fixCzechHtml('<a title="a > b">v domě</a>')).toBe(
+            '<a title="a > b">v\u00A0domě</a>',
+        );
+        expect(fixCzechHtml("<a title='a > b'>v domě</a>")).toBe(
+            "<a title='a > b'>v\u00A0domě</a>",
+        );
+    });
+
+    it('keeps a stray `<` instead of dropping it', () => {
+        expect(fixCzechHtml('<p>a < b v domě</p>')).toBe('<p>a\u00A0< b v\u00A0domě</p>');
+    });
+
+    it('leaves a malformed quote in a tag untouched', () => {
+        expect(fixCzechHtml("<p class=it's>v domě</p>")).toBe("<p class=it's>v\u00A0domě</p>");
+    });
+
+    it('does not change entities', () => {
+        expect(fixCzechHtml('<p>a&nbsp;b &amp; v domě &lt; 5 km</p>')).toBe(
+            '<p>a&nbsp;b &amp; v\u00A0domě &lt; 5\u00A0km</p>',
+        );
+    });
+});

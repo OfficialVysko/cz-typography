@@ -65,3 +65,20 @@ export const NUMBER_ABBREVIATIONS = Object.freeze([
  * @type {readonly string[]}
  */
 export const LEADING_ABBREVIATIONS = Object.freeze(['tj', 'tzv', 'tzn']);
+
+/**
+ * Abbreviations of several words that must not break apart (`s. r. o.`), each
+ * as the list of its parts without their dots. Longer ones first.
+ *
+ * Source: https://prirucka.ujc.cas.cz/?id=880
+ *
+ * @type {readonly (readonly string[])[]}
+ */
+export const COMPOUND_ABBREVIATIONS = Object.freeze([
+    Object.freeze(['př', 'n', 'l']),
+    Object.freeze(['v', 'o', 's']),
+    Object.freeze(['s', 'r', 'o']),
+    Object.freeze(['k', 's']),
+    Object.freeze(['a', 's']),
+    Object.freeze(['n', 'l']),
+]);

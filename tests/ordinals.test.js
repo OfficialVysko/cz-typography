@@ -27,7 +27,7 @@ describe('ordinals', () => {
     });
 
     it('integrates through fixCzech', () => {
-        expect(fixCzech('Pojede tam 1. ledna 2025.')).toBe(`Pojede tam 1.${NBSP}ledna 2025.`);
+        expect(fixCzech('Pojede tam 1. ledna 2025.')).toBe(`Pojede tam 1.${NBSP}ledna${NBSP}2025.`);
         expect(fixCzech('Odešleme je 21. 12. a dorazí do Vánoc.')).toBe(
             `Odešleme je 21.${NBSP}12. a${NBSP}dorazí do Vánoc.`,
         );

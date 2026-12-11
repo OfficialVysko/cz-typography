@@ -56,3 +56,20 @@ describe('abbreviations', () => {
         );
     });
 });
+
+describe('multi-word abbreviations', () => {
+    it('keeps the parts together', () => {
+        expect(applyAbbreviations('Foo s. r. o.')).toBe(`Foo s.${NBSP}r.${NBSP}o.`);
+        expect(applyAbbreviations('Bar a. s.')).toBe(`Bar a.${NBSP}s.`);
+        expect(applyAbbreviations('Baz v. o. s.')).toBe(`Baz v.${NBSP}o.${NBSP}s.`);
+        expect(applyAbbreviations('50 př. n. l. a 5 n. l.')).toBe(
+            `50 př.${NBSP}n.${NBSP}l. a 5 n.${NBSP}l.`,
+        );
+    });
+
+    it('is idempotent and leaves ordinary text alone', () => {
+        const once = applyAbbreviations('Foo s. r. o.');
+        expect(applyAbbreviations(once)).toBe(once);
+        expect(applyAbbreviations('pes. r. o. bez')).toBe('pes. r. o. bez');
+    });
+});

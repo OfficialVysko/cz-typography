@@ -60,9 +60,7 @@ describe('<TypoWrapper> in dom mode', () => {
             </TypoWrapper>,
         );
         await waitFor(() => {
-            expect(screen.getByTestId('t').textContent).toBe(
-                `v${NBSP}domě a${NBSP}v${NBSP}práci`,
-            );
+            expect(screen.getByTestId('t').textContent).toBe(`v${NBSP}domě a${NBSP}v${NBSP}práci`);
         });
     });
 

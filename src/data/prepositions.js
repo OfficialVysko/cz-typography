@@ -6,13 +6,4 @@
  *
  * @type {readonly string[]}
  */
-export const PREPOSITIONS = Object.freeze([
-    'a',
-    'i',
-    'k',
-    'o',
-    's',
-    'u',
-    'v',
-    'z',
-]);
+export const PREPOSITIONS = Object.freeze(['a', 'i', 'k', 'o', 's', 'u', 'v', 'z']);

@@ -29,3 +29,22 @@ describe('dates', () => {
         );
     });
 });
+
+describe('month and year', () => {
+    it('glues a month name to its year', () => {
+        expect(applyDates('od ledna 2025')).toBe(`od ledna${NBSP}2025`);
+        expect(applyDates('v září 2024')).toBe(`v září${NBSP}2024`);
+        expect(applyDates('Leden 2025')).toBe('Leden 2025');
+    });
+
+    it('leaves other numbers and words alone', () => {
+        expect(applyDates('ledna 20250')).toBe('ledna 20250');
+        expect(applyDates('ledna 12')).toBe('ledna 12');
+        expect(applyDates('srpna 2025x')).toBe('srpna 2025x');
+    });
+
+    it('is idempotent', () => {
+        const once = fixCzech('Od 5. ledna 2025 do února 2026');
+        expect(fixCzech(once)).toBe(once);
+    });
+});

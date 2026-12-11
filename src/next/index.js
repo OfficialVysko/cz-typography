@@ -37,4 +37,3 @@ export function withCzTypography(nextConfig = {}, loaderOptions = {}) {
         },
     };
 }
-

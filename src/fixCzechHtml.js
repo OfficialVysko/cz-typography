@@ -3,17 +3,19 @@ import { fixCzech } from './fixCzech.js';
 const RAW_TEXT_TAGS = new Set(['script', 'style', 'pre', 'code', 'textarea']);
 
 const TOKEN_REGEX =
-    /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<![A-Za-z][^>]*>|<\?[\s\S]*?\?>|<\/?([A-Za-z][A-Za-z0-9-]*)\b[^>]*>|[^<]+/g;
+    /<!--[\s\S]*?-->|<!\[CDATA\[[\s\S]*?\]\]>|<![A-Za-z][^>]*>|<\?[\s\S]*?\?>|<\/?([A-Za-z][A-Za-z0-9-]*)\b(?:"[^"]*"|'[^']*'|[^>"'])*>|<\/?([A-Za-z][A-Za-z0-9-]*)\b[^>]*>|[^<]+|</g;
 
 const SENTINEL = '\u0001';
 
+// A `<` that opens no tag (`a < b`) is kept as it is, never dropped.
 function isTextToken(match) {
-    return match.charCodeAt(0) !== 60;
+    return match.charCodeAt(0) !== 60 || match === '<';
 }
 
 function isTagToken(match) {
     return (
         match.charCodeAt(0) === 60 &&
+        match !== '<' &&
         !match.startsWith('<!--') &&
         !match.startsWith('<![') &&
         !match.startsWith('<!') &&
@@ -59,7 +61,7 @@ function tokenize(html) {
     TOKEN_REGEX.lastIndex = 0;
     let m;
     while ((m = TOKEN_REGEX.exec(html))) {
-        tokens.push({ match: m[0], tagName: m[1], end: m.index + m[0].length });
+        tokens.push({ match: m[0], tagName: m[1] || m[2], end: m.index + m[0].length });
     }
     return tokens;
 }

@@ -76,11 +76,30 @@ describe('units', () => {
     });
 
     it('integrates through fixCzech', () => {
-        expect(fixCzech('Cestoval 5 km do 30 °C.')).toBe(
-            `Cestoval 5${NBSP}km do 30${NBSP}°C.`,
-        );
+        expect(fixCzech('Cestoval 5 km do 30 °C.')).toBe(`Cestoval 5${NBSP}km do 30${NBSP}°C.`);
         expect(fixCzech('Do 2 l vody dejte 5 g soli a míchejte 30 s.')).toBe(
             `Do 2${NBSP}l vody dejte 5${NBSP}g soli a${NBSP}míchejte 30${NBSP}s.`,
         );
+    });
+});
+
+describe('powers and extra units', () => {
+    it('glues area and volume units', () => {
+        expect(applyUnits('plocha 100 m²')).toBe(`plocha 100${NBSP}m²`);
+        expect(applyUnits('objem 5 m³ a 3 km²')).toBe(`objem 5${NBSP}m³ a 3${NBSP}km²`);
+        expect(applyUnits('2 cm³')).toBe(`2${NBSP}cm³`);
+    });
+
+    it('glues ha, h, kcal and l/100 km', () => {
+        expect(applyUnits('3 ha')).toBe(`3${NBSP}ha`);
+        expect(applyUnits('po 2 h')).toBe(`po 2${NBSP}h`);
+        expect(applyUnits('200 kcal')).toBe(`200${NBSP}kcal`);
+        expect(applyUnits('spotřeba 7 l/100 km')).toBe(`spotřeba 7${NBSP}l/100${NBSP}km`);
+    });
+
+    it('does not touch words that start with those letters', () => {
+        expect(applyUnits('3 hal')).toBe('3 hal');
+        expect(applyUnits('2 hodiny')).toBe('2 hodiny');
+        expect(applyUnits('5 haléřů')).toBe('5 haléřů');
     });
 });

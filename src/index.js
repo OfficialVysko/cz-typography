@@ -1,10 +1,6 @@
 export { fixCzech } from './fixCzech.js';
 export { default } from './fixCzech.js';
-export {
-    fixCzechHtml,
-    createFixCzechProcessor,
-    createFixCzechStream,
-} from './fixCzechHtml.js';
+export { fixCzechHtml, createFixCzechProcessor, createFixCzechStream } from './fixCzechHtml.js';
 
 export { applyAbbreviations } from './rules/abbreviations.js';
 export { applyDates } from './rules/dates.js';

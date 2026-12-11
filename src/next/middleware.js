@@ -31,11 +31,7 @@ const DEFAULT_CONTENT_TYPES = ['text/html'];
  * @param {WithCzTypographyOptions} [config]
  */
 export function withCzTypography(config = {}) {
-    const {
-        options,
-        shouldProcess,
-        contentTypes = DEFAULT_CONTENT_TYPES,
-    } = config;
+    const { options, shouldProcess, contentTypes = DEFAULT_CONTENT_TYPES } = config;
 
     return async function middleware(request) {
         if (typeof shouldProcess === 'function' && !shouldProcess(request)) {

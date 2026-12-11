@@ -9,7 +9,20 @@
  */
 export const SAFE_UNITS = Object.freeze(
     [
+        'l/100 km',
         'km/h',
+        'kcal',
+        'km²',
+        'cm²',
+        'mm²',
+        'dm²',
+        'm²',
+        'm³',
+        'cm³',
+        'dm³',
+        'km³',
+        'ha',
+        'h',
         'm/s',
         'kWh',
         'mAh',
@@ -68,7 +81,6 @@ export const SAFE_UNITS = Object.freeze(
         'kB',
         'bit',
         'GBit',
-        'mol',
         'Ω',
         '€',
         '$',
