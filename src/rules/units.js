@@ -22,12 +22,13 @@ const STRICT_UNIT_REGEX = new RegExp(
  *
  * Two passes:
  *  1. **Safe units** – multi-character or symbolic units (`km`, `°C`, `Kč`,
- *     `Ω`) match whenever they follow a digit and are not the prefix of a
- *     longer word.
+ *     `Ω`) and the single letters that are no Czech word (`m`, `l`, `t`,
+ *     `g`) match whenever they follow a digit and are not the prefix of a
+ *     longer word (`5 g cukru`, but not `5 mužů`).
  *  2. **Strict units** – single-letter units that collide with common Czech
- *     words (`s`, `m`, `g`, `K`, `V`, `A`, `W`) match only when followed by
- *     interpunction or end-of-string – never when followed by another
- *     letter (avoids false positives like `5 mužů`).
+ *     words (`s`, `K`, `V`, `A`, `W`) match only when followed by
+ *     interpunction or end-of-string – never mid-sentence, where they may
+ *     be a preposition or conjunction (`3 s pepřem`).
  *
  * @param {string} text
  * @returns {string}

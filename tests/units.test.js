@@ -39,9 +39,15 @@ describe('units', () => {
         expect(applyUnits('15 m/s')).toBe(`15${NBSP}m/s`);
     });
 
+    it('glues g, m, l and t mid-sentence, as none of them is a Czech word', () => {
+        expect(applyUnits('5 g cukru')).toBe(`5${NBSP}g cukru`);
+        expect(applyUnits('5 m něco')).toBe(`5${NBSP}m něco`);
+        expect(applyUnits('2 l vody')).toBe(`2${NBSP}l vody`);
+        expect(applyUnits('3 t písku')).toBe(`3${NBSP}t písku`);
+    });
+
     it('does not match strict single-letter units mid-sentence', () => {
-        expect(applyUnits('5 m něco')).toBe('5 m něco');
-        expect(applyUnits('5 g cukru')).toBe('5 g cukru');
+        expect(applyUnits('3 s pepřem')).toBe('3 s pepřem');
         expect(applyUnits('5 K později')).toBe('5 K později');
     });
 
@@ -54,6 +60,8 @@ describe('units', () => {
     it('does not match digit-prefix as part of a longer word', () => {
         expect(applyUnits('5 kmh')).toBe('5 kmh');
         expect(applyUnits('5 mGB')).toBe('5 mGB');
+        expect(applyUnits('5 mužů')).toBe('5 mužů');
+        expect(applyUnits('3 góly')).toBe('3 góly');
     });
 
     it('handles percent and per mille', () => {
@@ -70,6 +78,9 @@ describe('units', () => {
     it('integrates through fixCzech', () => {
         expect(fixCzech('Cestoval 5 km do 30 °C.')).toBe(
             `Cestoval 5${NBSP}km do 30${NBSP}°C.`,
+        );
+        expect(fixCzech('Do 2 l vody dejte 5 g soli a míchejte 30 s.')).toBe(
+            `Do 2${NBSP}l vody dejte 5${NBSP}g soli a${NBSP}míchejte 30${NBSP}s.`,
         );
     });
 });
